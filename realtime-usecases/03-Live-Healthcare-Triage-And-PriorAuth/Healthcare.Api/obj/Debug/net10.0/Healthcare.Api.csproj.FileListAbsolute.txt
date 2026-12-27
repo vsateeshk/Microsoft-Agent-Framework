@@ -1,0 +1,8 @@
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.Api\obj\Debug\net10.0\Healthcare.Api.csproj.AssemblyReference.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.Api\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.Api\obj\Debug\net10.0\Healthcare.Api.GeneratedMSBuildEditorConfig.editorconfig
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.Api\obj\Debug\net10.0\Healthcare.Api.AssemblyInfoInputs.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.Api\obj\Debug\net10.0\Healthcare.Api.AssemblyInfo.cs
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.Api\obj\Debug\net10.0\Healthcare.Api.csproj.CoreCompileInputs.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.Api\obj\Debug\net10.0\Healthcare.Api.MvcApplicationPartsAssemblyInfo.cs
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.Api\obj\Debug\net10.0\Healthcare.Api.MvcApplicationPartsAssemblyInfo.cache

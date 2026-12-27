@@ -1,0 +1,12 @@
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\bin\Debug\net10.0\SupplyChain.ServiceDefaults.deps.json
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\bin\Debug\net10.0\SupplyChain.ServiceDefaults.dll
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\bin\Debug\net10.0\SupplyChain.ServiceDefaults.pdb
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\obj\Debug\net10.0\SupplyChain.ServiceDefaults.csproj.AssemblyReference.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\obj\Debug\net10.0\SupplyChain.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\obj\Debug\net10.0\SupplyChain.ServiceDefaults.AssemblyInfoInputs.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\obj\Debug\net10.0\SupplyChain.ServiceDefaults.AssemblyInfo.cs
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\obj\Debug\net10.0\SupplyChain.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\obj\Debug\net10.0\SupplyChain.ServiceDefaults.dll
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\obj\Debug\net10.0\refint\SupplyChain.ServiceDefaults.dll
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\obj\Debug\net10.0\SupplyChain.ServiceDefaults.pdb
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\02-Live-SupplyChain-And-Order-ControlTower\SupplyChain.ServiceDefaults\obj\Debug\net10.0\ref\SupplyChain.ServiceDefaults.dll

@@ -1,0 +1,19 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AspireUseCliBundle>true</AspireUseCliBundle>
+    <UserSecretsId>Healthcare-AppHost-Local</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Healthcare.Api\Healthcare.Api.csproj" />
+    <ProjectReference Include="..\InsurancePayerAgent\InsurancePayerAgent.csproj" />
+    <ProjectReference Include="..\EhrMcp.Server\EhrMcp.Server.csproj" />
+    <ProjectReference Include="..\Healthcare.Web\Healthcare.Web.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="SupplyChain.AppHost/SupplyChain.AppHost.csproj" />
+    <Project Path="SupplyChain.ServiceDefaults/SupplyChain.ServiceDefaults.csproj" />
+    <Project Path="ControlTower.Api/ControlTower.Api.csproj" />
+    <Project Path="FreightCalculatorService/FreightCalculatorService.csproj" />
+    <Project Path="CarrierComplianceService/CarrierComplianceService.csproj" />
+    <Project Path="WarehouseMcp.Server/WarehouseMcp.Server.csproj" />
+    <Project Path="OrderControlTower.Web/OrderControlTower.Web.csproj" />
+  </Folder>
+</Solution>

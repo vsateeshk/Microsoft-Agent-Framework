@@ -1,0 +1,164 @@
+@page "/"
+@inject ControlTowerApiClient Api
+
+<PageTitle>Order Control Tower</PageTitle>
+
+<div class="shell">
+    <aside class="rail">
+        <div class="logo">N<span>↗</span></div>
+        <div class="rail-icon active">⌘</div><div class="rail-icon">▤</div><div class="rail-icon">◈</div><div class="rail-icon">◎</div>
+        <div class="rail-bottom">⚙</div>
+    </aside>
+    <div class="workspace">
+        <header class="topbar">
+            <div class="crumb">OPERATIONS <span>/</span> GLOBAL FULFILLMENT</div>
+            <div class="top-actions"><span class="system-state"><i></i> NETWORK HEALTHY</span><span class="time">PORTLAND · 14:32:08 UTC</span><div class="user-avatar">JL</div></div>
+        </header>
+        <main>
+            <section class="heading-row">
+                <div><div class="eyebrow">CONTROL TOWER / EXCEPTION MANAGEMENT</div><h1>Order control tower</h1><p>Resolve delays while the shipment is still moving.</p></div>
+                <div class="window-tag"><span>●</span> LIVE EVENT STREAM <b>connected</b></div>
+            </section>
+
+            <section class="stats">
+                <article><div class="stat-top">OPEN EXCEPTIONS <span>↗</span></div><strong>18</strong><small>across 6 regions</small></article>
+                <article><div class="stat-top">ORDERS AT RISK <span>◉</span></div><strong>243</strong><small>promise date exposure</small></article>
+                <article><div class="stat-top">AVG. RECOVERY TIME <span>◷</span></div><strong>06<span>m</span> 42<span>s</span></strong><small class="good">↓ 18% this month</small></article>
+                <article><div class="stat-top">CARRIER SLA <span>↗</span></div><strong>96.8<span>%</span></strong><small>rolling 30-day</small></article>
+            </section>
+
+            <section class="event-banner">
+                <div class="event-symbol">⚓</div><div class="event-copy"><span class="eyebrow">SIMULATED LIVE EVENT · PORT OPERATIONS</span><h2>Port congestion detected</h2><p>Trigger a delay event to launch concurrent inventory, routing, and retention analysis.</p></div>
+                <button class="simulate" @onclick="SimulateAsync" disabled="@_busy"><span>◉</span> @(_busy ? "Orchestrating live plan…" : "Simulate Live Port Delay Event") <b>→</b></button>
+            </section>
+
+            <div class="columns">
+                <section class="panel shipment">
+                    <div class="panel-head"><div><div class="eyebrow">SHIPMENT EXCEPTION</div><h2>Port delay details</h2></div><span class="pill amber">DELAY EVENT</span></div>
+                    <div class="fields">
+                        <label>Order ID<input @bind="_orderId" /></label>
+                        <label>Carrier<input @bind="_carrier" /></label>
+                        <label>Origin port<input @bind="_origin" /></label>
+                        <label>Destination<input @bind="_destination" /></label>
+                        <label>Item SKU<input @bind="_sku" /></label>
+                        <label>Units<input type="number" min="1" @bind="_units" /></label>
+                        <label>Delay (hours)<input type="number" min="1" @bind="_delayHours" /></label>
+                        <label>Original ETA<input type="datetime-local" @bind="_originalEtaLocal" /></label>
+                        <label>Order value (USD)<input type="number" min="0.01" step="0.01" @bind="_orderValue" /></label>
+                        <label>Reroute freight / unit<input type="number" min="0" step="0.01" @bind="_freightPerUnit" /></label>
+                    </div>
+                    <label class="reason">Carrier event note<input @bind="_reason" /></label>
+                    @if (!string.IsNullOrWhiteSpace(_error)) { <div class="error">@_error</div> }
+                    <div class="shipment-foot"><span>ORDER VALUE <b>USD @_orderValue.ToString("N2")</b></span><span>DELIVERY PROMISE <b>@_originalEtaLocal</b></span></div>
+                </section>
+
+                <section class="panel plan">
+                    <div class="panel-head"><div><div class="eyebrow">AGENTIC RESPONSE</div><h2>Recovery plan</h2></div><span class="pill green">@(_plan is null ? "READY" : "PLAN GENERATED")</span></div>
+                    @if (_plan is null && _trace.Count == 0)
+                    {
+                        <div class="empty"><div class="orbit">⟳</div><strong>Awaiting a delay alert</strong><span>Start the simulator to convene the planning agents and A2A carrier specialist.</span></div>
+                    }
+                    else
+                    {
+                        @if (_plan is not null)
+                        {
+                            <div class="plan-id">PLAN @_plan.PlanId[..8].ToUpperInvariant() <span>· ORDER @_plan.Alert.OrderId</span></div>
+                        }
+                        <div class="timeline">
+                            @foreach (var item in _trace)
+                            {
+                                <div class="trace-row"><div class="trace-dot @item.Phase"></div><div class="trace-body"><div><strong>@item.Agent</strong><span>@item.Phase.ToUpperInvariant()</span></div><p>@item.Text</p></div></div>
+                            }
+                        </div>
+                        @if (_plan is not null)
+                        {
+                            <div class="recommendation"><div class="eyebrow">GROUP CHAT · NEGOTIATED RECOMMENDATION</div><p>@_plan.NegotiatedPlan</p></div>
+                            <div class="result-grid"><div><span>FREIGHT + ETA MODEL</span><p>@_plan.FreightAndEtaCalculation</p></div><div><span>CARRIER A2A FINDING</span><p>Endpoint: @_plan.CarrierComplianceEndpoint/a2a/carrier-compliance</p></div></div>
+                        }
+                    }
+                </section>
+            </div>
+
+            <section class="panel chat-panel">
+                <div class="chat-intro"><div class="eyebrow">AG-UI · CUSTOMER RETENTION COPILOT</div><h2>Draft customer recovery</h2><p>Ask the retention agent to explain the negotiated service-recovery option.</p></div>
+                <div class="chat-content"><div class="chat-input"><input @bind="_chatPrompt" @bind:event="oninput" @onkeydown="HandleChatKey" placeholder="Draft a concise customer update for the 18-hour delay…" /><button @onclick="ChatAsync" disabled="@_chatBusy">@(_chatBusy ? "Streaming" : "Ask agent  →")</button></div>
+                    @if (!string.IsNullOrWhiteSpace(_chatResponse)) { <div class="chat-response"><span>AI</span><p>@_chatResponse</p></div> }
+                </div>
+            </section>
+            <footer><span>NORTHSTAR LOGISTICS · DEMO TENANT · SYNTHETIC OPERATIONS DATA</span><span>ASPIRE <b>·</b> MAF <b>·</b> MCP <b>·</b> A2A <b>·</b> AG-UI</span></footer>
+        </main>
+    </div>
+</div>
+
+@code {
+    private string _orderId = "ORD-78421";
+    private string _carrier = "BLUEWAVE";
+    private string _origin = "PORT-LAX";
+    private string _destination = "PHOENIX-AZ";
+    private string _sku = "SKU-CH-42";
+    private int _units = 24;
+    private int _delayHours = 18;
+    private decimal _orderValue = 240.00m;
+    private decimal _freightPerUnit = 4.50m;
+    private int _containerCount = 1;
+    private int _freeDwellHours = 4;
+    private decimal _penaltyPerHour = 85m;
+    private decimal _creditPercent = 5m;
+    private string _reason = "Berth closure and congestion at Port of Los Angeles";
+    private DateTime _originalEtaLocal = DateTime.Now.AddDays(2);
+    private bool _busy;
+    private bool _chatBusy;
+    private string _chatPrompt = "Draft a concise customer update for this 18-hour delay and explain the proposed recovery credit.";
+    private string _chatResponse = string.Empty;
+    private string? _error;
+    private DelayPlanResponse? _plan;
+    private readonly List<ControlTowerTraceEvent> _trace = [];
+
+    private async Task SimulateAsync()
+    {
+        _busy = true;
+        _error = null;
+        _plan = null;
+        _trace.Clear();
+        try
+        {
+            var eta = new DateTimeOffset(DateTime.SpecifyKind(_originalEtaLocal, DateTimeKind.Local));
+            var alert = new SimulatePortDelayRequest(
+                _orderId, _carrier, _origin, _destination, _sku, _units, _delayHours,
+                eta, DateTimeOffset.UtcNow, _reason, _orderValue, _freightPerUnit,
+                _containerCount, _freeDwellHours, _penaltyPerHour, _creditPercent);
+            _plan = await Api.StreamPortDelayAsync(alert, async item =>
+            {
+                _trace.Add(item);
+                await InvokeAsync(StateHasChanged);
+            });
+        }
+        catch (Exception exception)
+        {
+            _error = $"Could not generate the recovery plan: {exception.Message}";
+        }
+        finally { _busy = false; }
+    }
+
+    private async Task ChatAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_chatPrompt)) return;
+        _chatBusy = true;
+        _chatResponse = string.Empty;
+        try
+        {
+            await Api.StreamAguiChatAsync(_chatPrompt, async chunk =>
+            {
+                _chatResponse += chunk;
+                await InvokeAsync(StateHasChanged);
+            });
+        }
+        catch (Exception exception) { _chatResponse = $"AG-UI request failed: {exception.Message}"; }
+        finally { _chatBusy = false; }
+    }
+
+    private async Task HandleChatKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter") await ChatAsync();
+    }
+}

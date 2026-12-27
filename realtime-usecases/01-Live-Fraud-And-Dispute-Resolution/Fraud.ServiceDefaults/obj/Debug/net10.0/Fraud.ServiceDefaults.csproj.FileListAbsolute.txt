@@ -1,0 +1,12 @@
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\obj\Debug\net10.0\Fraud.ServiceDefaults.csproj.AssemblyReference.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\obj\Debug\net10.0\Fraud.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\obj\Debug\net10.0\Fraud.ServiceDefaults.AssemblyInfoInputs.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\obj\Debug\net10.0\Fraud.ServiceDefaults.AssemblyInfo.cs
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\obj\Debug\net10.0\Fraud.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\bin\Debug\net10.0\Fraud.ServiceDefaults.deps.json
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\bin\Debug\net10.0\Fraud.ServiceDefaults.dll
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\bin\Debug\net10.0\Fraud.ServiceDefaults.pdb
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\obj\Debug\net10.0\Fraud.ServiceDefaults.dll
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\obj\Debug\net10.0\refint\Fraud.ServiceDefaults.dll
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\obj\Debug\net10.0\Fraud.ServiceDefaults.pdb
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\01-Live-Fraud-And-Dispute-Resolution\Fraud.ServiceDefaults\obj\Debug\net10.0\ref\Fraud.ServiceDefaults.dll

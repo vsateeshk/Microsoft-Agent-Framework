@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="Fraud.AppHost/Fraud.AppHost.csproj" />
+    <Project Path="Fraud.ServiceDefaults/Fraud.ServiceDefaults.csproj" />
+    <Project Path="Fraud.Api/Fraud.Api.csproj" />
+    <Project Path="Fraud.Web/Fraud.Web.csproj" />
+  </Folder>
+</Solution>

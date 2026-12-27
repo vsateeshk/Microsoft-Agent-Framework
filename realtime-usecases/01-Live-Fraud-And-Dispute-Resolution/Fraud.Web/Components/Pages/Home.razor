@@ -1,0 +1,158 @@
+@page "/"
+@inject FraudApiClient Api
+
+<PageTitle>Live Fraud Command</PageTitle>
+
+<div class="shell">
+    <header class="topbar">
+        <div class="brand"><span class="brand-mark">◈</span><div><strong>Northstar</strong><small>PAYMENTS INTELLIGENCE</small></div></div>
+        <div class="live-indicator"><span></span> LIVE OPERATIONS <b>●</b></div>
+        <div class="analyst"><div class="avatar">AM</div><div><strong>Alex Morgan</strong><small>Fraud analyst · Tier 2</small></div></div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div><div class="eyebrow">RISK OPERATIONS / CARD DISPUTES</div><h1>Fraud command center</h1><p>Real-time transaction triage, policy-grounded investigation, and analyst-controlled resolution.</p></div>
+            <div class="date-card"><span>QUEUE STATUS</span><strong>Live watch</strong><small>Event stream connected</small></div>
+        </section>
+
+        <section class="metrics">
+            <article><span>ALERTS TODAY</span><strong>128</strong><small class="positive">↑ 12% vs. prior day</small></article>
+            <article><span>AWAITING REVIEW</span><strong>07</strong><small>2 high-value actions</small></article>
+            <article><span>MEDIAN TRIAGE</span><strong>1.8<span class="unit">s</span></strong><small class="positive">−0.4s this week</small></article>
+            <article><span>POLICY SOURCES</span><strong>04</strong><small>Qdrant knowledge index</small></article>
+        </section>
+
+        <div class="grid">
+            <section class="panel intake">
+                <div class="panel-heading"><div><div class="eyebrow">LIVE EVENT SIMULATOR</div><h2>Transaction alert</h2></div><span class="pill">SANDBOX</span></div>
+                <p class="muted">Submit a card event to start the agent workflow. Values are synthetic and no real payment rail is connected.</p>
+                <div class="form-grid">
+                    <label>Transaction ID<input @bind="_transactionId" /></label>
+                    <label>Customer ID<input @bind="_customerId" /></label>
+                    <label>Merchant<input @bind="_merchant" /></label>
+                    <label>Amount (USD)<input type="number" min="1" step="0.01" @bind="_amount" /></label>
+                    <label>Country<select @bind="_country"><option>US</option><option>GB</option><option>CA</option><option>DE</option></select></label>
+                    <label class="check"><input type="checkbox" @bind="_corporateCard" /> Corporate card</label>
+                </div>
+                <label>Customer statement<input @bind="_customerNote" placeholder="I don't recognize this purchase…" /></label>
+                <label class="check topology"><input type="checkbox" @bind="_sequential" /> Use sequential review pipeline (otherwise handoff workflow)</label>
+                <button class="primary" @onclick="AnalyzeAsync" disabled="@_busy">@(_busy ? "Analyzing live event…" : "Run fraud triage  →")</button>
+                @if (!string.IsNullOrWhiteSpace(_error)) { <div class="error">@_error</div> }
+            </section>
+
+            <section class="panel case-panel">
+                <div class="panel-heading"><div><div class="eyebrow">CASE WORKSPACE</div><h2>Agent investigation</h2></div><span class="status">@(_analysis is null ? "STANDBY" : "CASE OPEN")</span></div>
+                @if (_analysis is null && _liveEvents.Count == 0)
+                {
+                    <div class="empty"><div class="pulse">◉</div><strong>Waiting for a transaction event</strong><span>Start a sandbox case to see agent handoffs and policy evidence here.</span></div>
+                }
+                else
+                {
+                    @if (_analysis is not null)
+                    {
+                        <div class="risk-card"><div><span>CASE @_analysis.CaseId[..8].ToUpperInvariant()</span><h3>@_analysis.Triage.RiskLevel risk · @_analysis.Transaction.Currency @_analysis.Transaction.Amount.ToString("N2")</h3></div><span class="pill warning">@_analysis.Triage.RecommendedAction</span><p>@_analysis.Triage.Reason</p></div>
+                    }
+                    <div class="timeline">
+                        @foreach (var item in VisibleEvents)
+                        {
+                            <div class="timeline-item"><div class="node"></div><div><strong>@item.Agent</strong><p>@item.Text</p></div></div>
+                        }
+                    </div>
+                    @if (_analysis is not null)
+                    {
+                        <div class="summary"><strong>Resolution summary</strong><p>@_analysis.Summary</p></div>
+                        @if (_analysis.Approval is not null)
+                        {
+                            <div class="approval"><div class="approval-title"><span>⏸</span><div><strong>Analyst approval required</strong><small>@_analysis.Approval.ToolName · @_analysis.Approval.Status</small></div></div><code>@_analysis.Approval.Arguments</code><div class="approval-actions"><button class="approve" @onclick="() => DecideAsync(true)" disabled="@(_busy || _analysis.Approval.Status != "Pending analyst decision")">Approve action</button><button class="reject" @onclick="() => DecideAsync(false)" disabled="@(_busy || _analysis.Approval.Status != "Pending analyst decision")">Reject</button></div></div>
+                        }
+                    }
+                }
+            </section>
+        </div>
+
+        <section class="panel chat-panel">
+            <div><div class="eyebrow">AG-UI STREAM</div><h2>Ask the fraud assistant</h2><p class="muted">Messages stream from the backend agent over AG-UI. Use this for policy and case follow-up questions.</p></div>
+            <div class="chat-row"><input @bind="_chatPrompt" @bind:event="oninput" @onkeydown="HandleChatKey" placeholder="Ask about chargeback evidence or high-value refund policy…" /><button class="secondary" @onclick="ChatAsync" disabled="@_chatBusy">@(_chatBusy ? "Streaming…" : "Send")</button></div>
+            @if (!string.IsNullOrWhiteSpace(_chatResponse)) { <div class="chat-response"><span class="bot">AI</span><p>@_chatResponse</p></div> }
+        </section>
+        <footer><span>DEMO ENVIRONMENT · SYNTHETIC DATA ONLY</span><span>ASP.NET CORE · .NET ASPIRE · MAF · AG-UI</span></footer>
+    </main>
+</div>
+
+@code {
+    private string _transactionId = "TX-1001";
+    private string _customerId = "CUST-2048";
+    private string _merchant = "Harbor & Pine Electronics";
+    private decimal _amount = 725.50m;
+    private string _country = "US";
+    private bool _corporateCard;
+    private string _customerNote = "I don't recognize this charge.";
+    private bool _sequential;
+    private bool _busy;
+    private bool _chatBusy;
+    private string _chatPrompt = "What evidence is needed for a high-value card dispute?";
+    private string _chatResponse = string.Empty;
+    private string? _error;
+    private TransactionAnalysis? _analysis;
+    private readonly List<WorkflowEventDto> _liveEvents = [];
+    private IEnumerable<WorkflowEventDto> VisibleEvents => _analysis?.Events ?? _liveEvents;
+
+    private async Task AnalyzeAsync()
+    {
+        _busy = true;
+        _error = null;
+        _analysis = null;
+        _liveEvents.Clear();
+        try
+        {
+            var transaction = new TransactionAlert(_transactionId, _customerId, _merchant, _amount, "USD", _country, _corporateCard, _customerNote);
+            _analysis = await Api.AnalyzeStreamingAsync(transaction, _sequential, async item =>
+            {
+                _liveEvents.Add(item);
+                await InvokeAsync(StateHasChanged);
+            });
+        }
+        catch (Exception exception)
+        {
+            _error = $"Could not complete analysis: {exception.Message}";
+        }
+        finally { _busy = false; }
+    }
+
+    private async Task DecideAsync(bool approved)
+    {
+        if (_analysis?.Approval is null) return;
+        _busy = true;
+        try
+        {
+            var outcome = await Api.DecideApprovalAsync(_analysis.Approval.ApprovalId, approved, "Alex Morgan", approved ? "Evidence reviewed in the case workspace." : "Insufficient corroborating evidence.");
+            var decisionEvent = new WorkflowEventDto("HumanAnalyst", outcome);
+            _analysis = _analysis with { Events = _analysis.Events.Append(decisionEvent).ToArray(), Approval = _analysis.Approval with { Status = approved ? "Approved" : "Rejected" } };
+        }
+        catch (Exception exception) { _error = $"Could not record analyst decision: {exception.Message}"; }
+        finally { _busy = false; }
+    }
+
+    private async Task ChatAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_chatPrompt)) return;
+        _chatBusy = true;
+        _chatResponse = string.Empty;
+        try
+        {
+            await Api.StreamAguiChatAsync(_chatPrompt, async chunk =>
+            {
+                _chatResponse += chunk;
+                await InvokeAsync(StateHasChanged);
+            });
+        }
+        catch (Exception exception) { _chatResponse = $"AG-UI request failed: {exception.Message}"; }
+        finally { _chatBusy = false; }
+    }
+
+    private async Task HandleChatKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter") await ChatAsync();
+    }
+}

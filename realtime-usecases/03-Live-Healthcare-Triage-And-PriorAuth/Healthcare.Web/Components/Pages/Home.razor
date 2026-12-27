@@ -1,0 +1,213 @@
+@page "/"
+@inject HealthcareApiClient Api
+
+<PageTitle>Healthcare Triage & Prior Auth</PageTitle>
+
+<div class="app-shell">
+    <header class="topbar">
+        <div class="brand"><div class="brand-icon">✚</div><div><strong>CarePath</strong><small>CLINICAL OPERATIONS</small></div></div>
+        <div class="mode"><span></span> SYNTHETIC SANDBOX <b>●</b></div>
+        <div class="header-right"><span class="secure">▣ ENCRYPTED DEMO CHANNEL</span><div class="clinician-avatar">CL</div></div>
+    </header>
+    <main>
+        <div class="medical-banner"><strong>TRAINING ENVIRONMENT</strong><span>All patient identifiers, records, and policies are synthetic. Not for clinical decision-making or real insurance submissions.</span></div>
+        <section class="hero">
+            <div><div class="eyebrow">CARE COORDINATION / TRIAGE & AUTHORIZATION</div><h1>Patient intake command</h1><p>Gather context, verify synthetic clinical and payer sources, and route a recommendation for clinician sign-off.</p></div>
+            <div class="hero-status"><span>●</span> MAF WORKFLOW READY <small>.NET ASPIRE · A2A · MCP · QDRANT</small></div>
+        </section>
+
+        <section class="stats">
+            <article><span>INTAKES IN QUEUE</span><strong>12</strong><small>synthetic practice cases</small></article>
+            <article><span>PRIOR AUTH REVIEW</span><strong>04</strong><small>awaiting evidence review</small></article>
+            <article><span>CLINICIAN SIGN-OFF</span><strong>01</strong><small>approval required for all cases</small></article>
+            <article><span>EVIDENCE SOURCES</span><strong>04</strong><small>Qdrant clinical + payer set</small></article>
+        </section>
+
+        <section class="intake-banner">
+            <div class="heart">♡</div>
+            <div class="intake-text"><div class="eyebrow">LIVE PATIENT EVENT · SYNTHETIC INTAKE</div><h2>Start a triage & prior-authorization review</h2><p>Concurrent clinical and payer checks run after the initial intake turn.</p></div>
+            <button class="start" @onclick="SimulateIntakeAsync" disabled="@_busy"><span>✚</span> @(_busy ? "Review in progress…" : "Simulate Live Patient Intake") <b>→</b></button>
+        </section>
+
+        <div class="layout">
+            <section class="panel case-form">
+                <div class="panel-head"><div><div class="eyebrow">DEMO ENCOUNTER</div><h2>Patient-reported information</h2></div><span class="chip">NO PHI</span></div>
+                <div class="form-grid">
+                    <label>Patient key<input @bind="_patientKey" /></label>
+                    <label>Encounter ID<input @bind="_encounterId" /></label>
+                    <label>Age<input type="number" min="0" max="120" @bind="_age" /></label>
+                    <label>Payer plan<input @bind="_payerPlan" /></label>
+                    <label class="wide">Symptoms<textarea rows="3" @bind="_symptoms"></textarea></label>
+                    <label class="wide">Requested service<input @bind="_requestedService" /></label>
+                    <label class="wide">Clinical reason<input @bind="_clinicalReason" /></label>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(_error)) { <div class="error">@_error</div> }
+                <div class="boundary-note">This demo doesn't diagnose or recommend treatment. A licensed clinician must review every generated plan.</div>
+            </section>
+
+            <section class="panel review-panel">
+                <div class="panel-head"><div><div class="eyebrow">HYBRID AGENT REVIEW</div><h2>Evidence & workflow trace</h2></div><span class="chip state">@(_result is null ? "READY" : "CASE OPEN")</span></div>
+                @if (_result is null && _trace.Count == 0)
+                {
+                    <div class="empty"><div class="ring">⌕</div><strong>Waiting for a synthetic intake</strong><span>Start the simulator to run the intake, EHR MCP, clinical RAG, payer A2A, sequential summary, and sign-off gate.</span></div>
+                }
+                else
+                {
+                    @if (_result is not null)
+                    {
+                        <div class="case-strip"><div><span>CASE @_result.CaseId[..8].ToUpperInvariant()</span><strong>@_result.IntakeTriage.Urgency urgency · @_result.Intake.RequestedService</strong></div><span class="flag">CLINICIAN REVIEW REQUIRED</span></div>
+                        <p class="triage-summary">@_result.IntakeTriage.Summary</p>
+                    }
+                    <div class="trace-list">
+                        @foreach (var item in _trace)
+                        {
+                            <div class="trace"><i class="dot @item.Phase"></i><div><div class="trace-title"><strong>@item.Agent</strong><span>@item.Phase.ToUpperInvariant()</span></div><p>@item.Text</p></div></div>
+                        }
+                    </div>
+                    @if (_result is not null)
+                    {
+                        <div class="summary-card"><div class="eyebrow">SEQUENTIAL CLINICIAN SUMMARY</div><p>@_result.ClinicalSummary</p></div>
+                        <div class="evidence-card"><div><strong>Concurrent clinical + payer evidence</strong><span>Insurance A2A · @_result.PayerAgentEndpoint/a2a/insurance-prior-auth</span></div><p>@_result.ConcurrentEvidence</p></div>
+                        @if (_result.Approval is not null)
+                        {
+                            <div class="approval-card"><div class="approval-top"><span>Ⅱ</span><div><strong>Mandatory clinician sign-off</strong><small>@_result.Approval.ToolName · @_result.Approval.Status</small></div></div><code>@_result.Approval.Arguments</code>
+                                <label>Clinician demo ID<input @bind="_clinicianId" /></label><label>Decision rationale<input @bind="_decisionRationale" /></label>
+                                <div class="approval-buttons"><button class="approve" @onclick="() => DecideAsync(true)" disabled="@(_busy || _result.Approval.Status != "Pending clinician decision")">Sign off</button><button class="reject" @onclick="() => DecideAsync(false)" disabled="@(_busy || _result.Approval.Status != "Pending clinician decision")">Reject / return</button></div>
+                            </div>
+                        }
+                    }
+                }
+            </section>
+        </div>
+
+        <section class="panel session-panel">
+            <div class="session-heading"><div class="eyebrow">MULTI-TURN AGENTSESSION</div><h2>Continue the patient intake</h2><p>Follow-up messages use the same session created for this synthetic case.</p></div>
+            <div class="session-content"><div class="followup-row"><input @bind="_followUp" @bind:event="oninput" @onkeydown="HandleFollowUpKey" placeholder="For example: symptoms began three days ago and are improving…" /><button @onclick="SendFollowUpAsync" disabled="@(_busy || string.IsNullOrWhiteSpace(_sessionId))">Send follow-up</button></div>
+                @if (!string.IsNullOrWhiteSpace(_followUpResponse)) { <div class="followup-response"><strong>Intake agent</strong><p>@_followUpResponse</p></div> }
+            </div>
+        </section>
+
+        <section class="panel chat-panel">
+            <div><div class="eyebrow">AG-UI · CARE COORDINATION COPILOT</div><h2>Ask about workflow evidence</h2><p>Use only synthetic details; streamed responses are drafts for a qualified professional.</p></div>
+            <div><div class="chat-row"><input @bind="_chatPrompt" @bind:event="oninput" @onkeydown="HandleChatKey" placeholder="Which source documents support the prior-auth checklist?" /><button @onclick="ChatAsync" disabled="@_chatBusy">@(_chatBusy ? "Streaming…" : "Ask copilot →")</button></div>
+                @if (!string.IsNullOrWhiteSpace(_chatResponse)) { <div class="chat-response"><span>AI</span><p>@_chatResponse</p></div> }
+            </div>
+        </section>
+        <footer><span>CAREPATH SANDBOX · SYNTHETIC DATA ONLY · NOT A CLINICAL SYSTEM</span><span>ASPIRE <b>·</b> MAF <b>·</b> QDRANT <b>·</b> MCP <b>·</b> A2A <b>·</b> AG-UI</span></footer>
+    </main>
+</div>
+
+@code {
+    private string _patientKey = "PT-DEMO-104";
+    private string _encounterId = "ENC-DEMO-2026-481";
+    private int _age = 42;
+    private string _payerPlan = "DEMO-GOLD-PLUS";
+    private string _symptoms = "Intermittent knee discomfort for several weeks; asking about next steps and imaging eligibility.";
+    private string _requestedService = "MRI knee without contrast";
+    private string _clinicalReason = "Persistent knee discomfort; clinician considering imaging after evaluation.";
+    private string _clinicianId = "CLN-DEMO-08";
+    private string _decisionRationale = "Reviewed synthetic evidence and confirmed this requires clinician sign-off.";
+    private string _followUp = string.Empty;
+    private string _followUpResponse = string.Empty;
+    private string _chatPrompt = "Which source documents support the prior-authorization checklist?";
+    private string _chatResponse = string.Empty;
+    private string? _error;
+    private bool _busy;
+    private bool _chatBusy;
+    private string? _sessionId;
+    private HealthcareTriageResponse? _result;
+    private readonly List<HealthcareTraceEvent> _trace = [];
+
+    private async Task SimulateIntakeAsync()
+    {
+        _busy = true;
+        _error = null;
+        _result = null;
+        _sessionId = null;
+        _trace.Clear();
+        try
+        {
+            var request = new PatientIntakeRequest(
+                _patientKey,
+                _encounterId,
+                _age,
+                _symptoms,
+                _requestedService,
+                _clinicalReason,
+                _payerPlan,
+                DateTimeOffset.UtcNow);
+            _result = await Api.StreamTriageAsync(request, async item =>
+            {
+                _trace.Add(item);
+                await InvokeAsync(StateHasChanged);
+            });
+            _sessionId = _result.SessionId;
+        }
+        catch (Exception exception)
+        {
+            _error = $"The synthetic triage workflow failed: {exception.Message}";
+        }
+        finally { _busy = false; }
+    }
+
+    private async Task DecideAsync(bool approved)
+    {
+        if (_result?.Approval is null) return;
+        _busy = true;
+        try
+        {
+            var outcome = await Api.DecideAsync(
+                _result.Approval.ApprovalId,
+                new ClinicianDecisionRequest(approved, _clinicianId, _decisionRationale));
+            _trace.Add(new HealthcareTraceEvent("clinician-decision", _clinicianId, outcome));
+            _result = _result with
+            {
+                Approval = _result.Approval with { Status = approved ? "Approved" : "Rejected" },
+                Trace = _result.Trace.Append(new HealthcareTraceEvent("clinician-decision", _clinicianId, outcome)).ToArray()
+            };
+        }
+        catch (Exception exception) { _error = $"The decision could not be recorded: {exception.Message}"; }
+        finally { _busy = false; }
+    }
+
+    private async Task SendFollowUpAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_sessionId) || string.IsNullOrWhiteSpace(_followUp)) return;
+        _busy = true;
+        try
+        {
+            var response = await Api.SendFollowUpAsync(_sessionId, _followUp);
+            _followUpResponse = response.Response;
+            _followUp = string.Empty;
+        }
+        catch (Exception exception) { _error = $"The intake session could not continue: {exception.Message}"; }
+        finally { _busy = false; }
+    }
+
+    private async Task ChatAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_chatPrompt)) return;
+        _chatBusy = true;
+        _chatResponse = string.Empty;
+        try
+        {
+            await Api.StreamAguiChatAsync(_chatPrompt, async chunk =>
+            {
+                _chatResponse += chunk;
+                await InvokeAsync(StateHasChanged);
+            });
+        }
+        catch (Exception exception) { _chatResponse = $"AG-UI request failed: {exception.Message}"; }
+        finally { _chatBusy = false; }
+    }
+
+    private async Task HandleFollowUpKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter") await SendFollowUpAsync();
+    }
+
+    private async Task HandleChatKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter") await ChatAsync();
+    }
+}

@@ -1,0 +1,50 @@
+@ControlTower_HostAddress = http://localhost:5390
+
+### Simulate 18-hour Port of Los Angeles delay (local MCP inventory, code interpreter, A2A, concurrent + group chat)
+POST {{ControlTower_HostAddress}}/api/orders/port-delay
+Content-Type: application/json
+
+{
+  "orderId": "ORD-78421",
+  "carrierCode": "BLUEWAVE",
+  "origin": "PORT-LAX",
+  "destination": "PHOENIX-AZ",
+  "sku": "SKU-CH-42",
+  "units": 24,
+  "delayHours": 18,
+  "originalEta": "2026-12-28T14:00:00Z",
+  "eventTime": "2026-12-26T14:00:00Z",
+  "delayReason": "Berth closure and congestion at Port of Los Angeles",
+  "orderValueUsd": 240.00,
+  "incrementalFreightPerUnitUsd": 4.50,
+  "containerCount": 1,
+  "freeDwellHours": 4,
+  "penaltyPerContainerHourUsd": 85.00,
+  "proposedCustomerCreditPercent": 5.0
+}
+
+### Stream live trace events (same payload can be sent to this endpoint)
+POST {{ControlTower_HostAddress}}/api/orders/port-delay/stream
+Content-Type: application/json
+
+{
+  "orderId": "ORD-78421",
+  "carrierCode": "BLUEWAVE",
+  "origin": "PORT-LAX",
+  "destination": "PHOENIX-AZ",
+  "sku": "SKU-CH-42",
+  "units": 24,
+  "delayHours": 18,
+  "originalEta": "2026-12-28T14:00:00Z",
+  "eventTime": "2026-12-26T14:00:00Z",
+  "delayReason": "Berth closure and congestion at Port of Los Angeles",
+  "orderValueUsd": 240.00,
+  "incrementalFreightPerUnitUsd": 4.50,
+  "containerCount": 1,
+  "freeDwellHours": 4,
+  "penaltyPerContainerHourUsd": 85.00,
+  "proposedCustomerCreditPercent": 5.0
+}
+
+### A2A external carrier compliance service endpoint info
+GET {{ControlTower_HostAddress}}/api/partners/carrier-compliance

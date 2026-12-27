@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="Healthcare.AppHost/Healthcare.AppHost.csproj" />
+    <Project Path="Healthcare.ServiceDefaults/Healthcare.ServiceDefaults.csproj" />
+    <Project Path="Healthcare.Api/Healthcare.Api.csproj" />
+    <Project Path="InsurancePayerAgent/InsurancePayerAgent.csproj" />
+    <Project Path="EhrMcp.Server/EhrMcp.Server.csproj" />
+    <Project Path="Healthcare.Web/Healthcare.Web.csproj" />
+    <Project Path="FoundryHost/FoundryHost.csproj" />
+  </Folder>
+</Solution>

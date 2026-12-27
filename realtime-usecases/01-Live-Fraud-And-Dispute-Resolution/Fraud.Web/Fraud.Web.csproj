@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>LiveFraud-Web-Local</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Fraud.ServiceDefaults\Fraud.ServiceDefaults.csproj" />
+    <PackageReference Include="Microsoft.Agents.AI.AGUI" Version="1.5.0-preview.260507.1" />
+    <PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.5.0" />
+  </ItemGroup>
+</Project>

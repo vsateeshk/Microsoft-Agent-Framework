@@ -1,0 +1,12 @@
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\bin\Debug\net10.0\Healthcare.ServiceDefaults.deps.json
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\bin\Debug\net10.0\Healthcare.ServiceDefaults.dll
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\bin\Debug\net10.0\Healthcare.ServiceDefaults.pdb
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\obj\Debug\net10.0\Healthcare.ServiceDefaults.csproj.AssemblyReference.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\obj\Debug\net10.0\Healthcare.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\obj\Debug\net10.0\Healthcare.ServiceDefaults.AssemblyInfoInputs.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\obj\Debug\net10.0\Healthcare.ServiceDefaults.AssemblyInfo.cs
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\obj\Debug\net10.0\Healthcare.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\obj\Debug\net10.0\Healthcare.ServiceDefaults.dll
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\obj\Debug\net10.0\refint\Healthcare.ServiceDefaults.dll
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\obj\Debug\net10.0\Healthcare.ServiceDefaults.pdb
+C:\sateesh\MicrosoftAI\Microsoft Agent Framework\realtime-usecases\03-Live-Healthcare-Triage-And-PriorAuth\Healthcare.ServiceDefaults\obj\Debug\net10.0\ref\Healthcare.ServiceDefaults.dll

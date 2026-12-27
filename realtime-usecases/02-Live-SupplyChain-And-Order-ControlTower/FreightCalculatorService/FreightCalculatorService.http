@@ -1,0 +1,19 @@
+@FreightCalculator_HostAddress = http://localhost:5402
+
+### Compute route, dwell, ETA and customer-credit deltas through the Responses Code Interpreter
+POST {{FreightCalculator_HostAddress}}/api/freight/calculate
+Content-Type: application/json
+
+{
+  "orderId": "ORD-78421",
+  "units": 24,
+  "delayHours": 18,
+  "originalEta": "2026-12-28T14:00:00Z",
+  "revisedEta": "2026-12-29T08:00:00Z",
+  "orderValueUsd": 240.00,
+  "incrementalFreightPerUnitUsd": 4.50,
+  "freeDwellHours": 4,
+  "penaltyPerContainerHourUsd": 85.00,
+  "containerCount": 1,
+  "proposedCustomerCreditPercent": 5.0
+}

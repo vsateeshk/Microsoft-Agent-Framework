@@ -1,0 +1,21 @@
+@CarrierCompliance_HostAddress = http://localhost:5401
+
+### Query the A2A carrier compliance agent
+POST {{CarrierCompliance_HostAddress}}/a2a/carrier-compliance/message:stream
+Content-Type: application/json
+
+{
+  "message": {
+    "kind": "message",
+    "role": 1,
+    "parts": [
+      {
+        "kind": "text",
+        "text": "Assess carrier BLUEWAVE on lane PORT-LAX to PHOENIX-AZ. Order ORD-78421 has an 18-hour delay caused by a berth closure. State evidence, SLA breach and escalation implications.",
+        "metadata": {}
+      }
+    ],
+    "messageId": "msg-ord-78421-compliance",
+    "contextId": "ORD-78421"
+  }
+}
